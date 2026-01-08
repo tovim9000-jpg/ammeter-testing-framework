@@ -9,31 +9,31 @@ class TestLogger:
 
     def _setup_logger(self) -> logging.Logger:
         """
-        הגדרת הלוגר עם פורמט מותאם וכתיבה לקובץ
+        Configure logger with custom format and file output
         """
-        # יצירת תיקיית הלוגים
+        # Create logs directory
         log_dir = "results/logs"
         os.makedirs(log_dir, exist_ok=True)
 
-        # הגדרת שם הקובץ עם תאריך ומזהה הבדיקה
+        # Set log filename with timestamp and test ID
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
         log_file = f"{log_dir}/{timestamp}_{self.test_id}.log"
 
-        # הגדרת הלוגר
+        # Configure logger
         logger = logging.getLogger(f"test_{self.test_id}")
         logger.setLevel(logging.DEBUG)
 
-        # הגדרת פורמט
+        # Configure format
         formatter = logging.Formatter(
             '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
         )
 
-        # הוספת handler לקובץ
+        # Add file handler
         file_handler = logging.FileHandler(log_file)
         file_handler.setFormatter(formatter)
         logger.addHandler(file_handler)
 
-        # הוספת handler למסוף
+        # Add console handler
         console_handler = logging.StreamHandler()
         console_handler.setFormatter(formatter)
         logger.addHandler(console_handler)

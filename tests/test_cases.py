@@ -16,7 +16,7 @@ class TestAmmeterFramework(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         """
-        הפעלת האמפרמטרים לפני הבדיקות
+        Start the ammeters before running tests
         """
         cls.threads = [
             threading.Thread(target=run_greenlee_emulator, daemon=True),
@@ -27,36 +27,36 @@ class TestAmmeterFramework(unittest.TestCase):
         for thread in cls.threads:
             thread.start()
             
-        time.sleep(5)  # המתנה להפעלת השרתים
+        time.sleep(5)  # Wait for servers to start
         
     def setUp(self):
         """
-        הכנה לפני כל בדיקה
+        Preparation before each test
         """
         self.framework = AmmeterTestFramework()
 
     def test_greenlee_measurements(self):
         """
-        בדיקת מדידות של Greenlee
+        Test measurements from Greenlee ammeter
         """
         results = self.framework.run_test("greenlee")
         self.assertIn("metadata", results)
         self.assertIn("measurements", results)
         self.assertIn("analysis", results)
         
-        # בדיקת טווח המדידות
+        # Verify measurement range
         for measurement in results["measurements"]:
             self.assertGreater(measurement["value"], 0)
             self.assertLess(measurement["value"], 100)
 
     def test_entes_measurements(self):
         """
-        בדיקת מדידות של ENTES
+        Test measurements from ENTES ammeter
         """
         results = self.framework.run_test("entes")
         self.assertIn("analysis", results)
         
-        # בדיקת הניתוח הסטטיסטי
+        # Verify statistical analysis
         analysis = results["analysis"]
         self.assertIn("mean", analysis)
         self.assertIn("std_dev", analysis)
@@ -64,11 +64,11 @@ class TestAmmeterFramework(unittest.TestCase):
 
     def test_circutor_measurements(self):
         """
-        בדיקת מדידות של CIRCUTOR
+        Test measurements from CIRCUTOR ammeter
         """
         results = self.framework.run_test("circutor")
         
-        # בדיקת המטא-דאטה
+        # Verify metadata
         metadata = results["metadata"]
         self.assertEqual(metadata["ammeter_type"], "circutor")
         self.assertIn("test_id", metadata)
@@ -76,7 +76,7 @@ class TestAmmeterFramework(unittest.TestCase):
 
     def test_invalid_ammeter_type(self):
         """
-        בדיקת טיפול בסוג אמפרמטר לא חוקי
+        Test handling of invalid ammeter type
         """
         with self.assertRaises(ValueError):
             self.framework.run_test("invalid_type")

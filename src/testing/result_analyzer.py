@@ -9,12 +9,12 @@ class ResultAnalyzer:
 
     def analyze(self, measurements: List[Dict]) -> Dict:
         """
-        ניתוח סטטיסטי של המדידות
+        Perform statistical analysis on the measurements
         """
         values = [m["value"] for m in measurements]
         results = {}
 
-        # חישוב מדדים סטטיסטיים בסיסיים
+        # Calculate basic statistical metrics
         if "mean" in self.metrics:
             results["mean"] = float(np.mean(values))
         if "median" in self.metrics:
@@ -26,18 +26,18 @@ class ResultAnalyzer:
         if "max" in self.metrics:
             results["max"] = float(np.max(values))
 
-        # ניתוח מתקדם
+        # Advanced statistical analysis
         results.update(self._advanced_analysis(values))
         
         return results
 
     def _advanced_analysis(self, values: List[float]) -> Dict:
         """
-        ניתוח סטטיסטי מתקדם
+        Perform advanced statistical analysis
         """
         advanced_results = {
-            "skewness": float(stats.skew(values)),  # א-סימטריה
-            "kurtosis": float(stats.kurtosis(values)),  # התפלגות
+            "skewness": float(stats.skew(values)),  # Asymmetry measure
+            "kurtosis": float(stats.kurtosis(values)),  # Tail shape measure
             "confidence_interval_95": list(stats.t.interval(
                 confidence=0.95,
                 df=len(values)-1,
@@ -46,11 +46,11 @@ class ResultAnalyzer:
             )),
         }
 
-        # בדיקת נורמליות
+        # Normality testing (D'Agostino test)
         _, normality_p_value = stats.normaltest(values)
         advanced_results["is_normal_distribution"] = bool(normality_p_value > 0.05)
 
-        # זיהוי חריגים
+        # Outlier detection using IQR method
         q1 = np.percentile(values, 25)
         q3 = np.percentile(values, 75)
         iqr = q3 - q1
