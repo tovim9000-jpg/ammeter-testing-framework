@@ -150,7 +150,7 @@ Test Framework Initialization
 ┌─────────────────────────────────────┐
 │  For each ammeter type:             │
 │  1. Data Collector → Unified API    │
-│  2. Unified API → Ammeter Emulator │
+│  2. Unified API → Ammeter Emulator  │
 │  3. Measurements collected          │
 │  4. Result Analyzer processes data  │
 │  5. Visualizer creates plots        │
