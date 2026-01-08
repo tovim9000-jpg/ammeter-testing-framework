@@ -3,7 +3,7 @@ import uuid
 import json
 import os
 from datetime import datetime
-from typing import Dict, List, Optional
+from typing import Dict, List
 
 from src.utils.config import load_config, validate_config
 from src.testing.data_collector import DataCollector
