@@ -7,24 +7,24 @@ The testing framework follows a modular, layered architecture designed for exten
 ```
 ┌─────────────────────────────────────────────────────────┐
 │                  Test Runner (run_tests.py)             │
-│              Command-line interface & orchestration    │
+│              Command-line interface & orchestration     │
 └────────────────────┬────────────────────────────────────┘
                      │
 ┌────────────────────▼────────────────────────────────────┐
 │            AmmeterTestFramework (test_framework.py)     │
 │         Main framework coordinator                      │
-└─────┬──────────┬──────────┬──────────┬─────────────────┘
+└─────┬──────────┬──────────┬──────────┬──────────────-───┘
       │          │          │          │
       ▼          ▼          ▼          ▼
 ┌─────────┐ ┌──────────┐ ┌──────────┐ ┌──────────────┐
 │ Unified │ │   Data   │ │  Result  │ │  Accuracy    │
 │   API   │ │Collector │ │ Analyzer │ │  Assessor    │
 └────┬────┘ └─────┬────┘ └─────┬────┘ └──────┬───────┘
-     │           │            │             │
-     ▼           ▼            ▼             ▼
+     │            │            │             │
+     ▼            ▼            ▼             ▼
 ┌──────────────────────────────────────────────────────┐
-│           Ammeter Emulators (Ammeters/)             │
-│    Greenlee (5000) | ENTES (5001) | CIRCUTOR (5002) │
+│           Ammeter Emulators (Ammeters/)              │
+│    Greenlee (5000) | ENTES (5001) | CIRCUTOR (5002)  │
 └──────────────────────────────────────────────────────┘
 ```
 
